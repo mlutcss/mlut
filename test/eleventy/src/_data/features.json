@@ -1,0 +1,17 @@
+[
+	{
+		"title": "Super",
+		"text": "Ipsum suspendisse ultrices gravida dictum fusce ut placerat orci nulla pellentesque dignissim enim, sit amet venenatis urna cursus eget nunc.",
+		"color": "Bgc-lightgoldenrodyellow"
+	},
+	{
+		"title": "Fast",
+		"text": "Egestas sed tempus, urna et pharetra pharetra, massa massa ultricies mi, quis hendrerit dolor magna eget est lorem ipsum dolor?",
+		"color": "Bgc-aquamarine"
+	},
+	{
+		"title": "Awesome",
+		"text": "Pharetra et ultrices neque ornare aenean euismod elementum nisi, quis eleifend quam adipiscing vitae proin sagittis, nisl rhoncus mattis rhoncus?",
+		"color": "Bgc-tomato"
+	}
+]

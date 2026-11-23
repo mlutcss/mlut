@@ -1,0 +1,48 @@
+{
+	"name": "@mlut/eleventy-plugin",
+	"version": "1.0.0",
+	"description": "mlut plugin for Eleventy v3 and newer",
+	"author": "mr150",
+	"type": "module",
+	"license": "MIT",
+	"homepage": "https://mlut.style/",
+	"types": "dist/index.d.ts",
+	"keywords": [
+		"mlut",
+		"atomic css",
+		"functional css",
+		"utility-first",
+		"plugin",
+		"eleventy",
+		"eleventy-plugin",
+		"11ty"
+	],
+	"repository": {
+		"type": "git",
+		"directory": "packages/eleventy-plugin",
+		"url": "https://github.com/mlutcss/mlut.git"
+	},
+	"bugs": {
+		"url": "https://github.com/mlutcss/mlut/issues"
+	},
+	"exports": {
+		".": {
+			"default": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "rm -rf dist && tsc"
+	},
+	"files": [
+		"dist"
+	],
+	"devDependencies": {
+		"@types/node": "^22.13.14",
+		"11ty.ts": "^0.0.7",
+		"typescript": "^6.0.3"
+	},
+	"dependencies": {
+		"@mlut/core": "^2.6.1",
+		"fs-extra": "^11.4.1"
+	}
+}
