@@ -46,6 +46,6 @@
 		"path-browserify-esm": "^1.0.6",
 		"rollup": "^4.59.0",
 		"sass": "^1.93.0",
-		"typescript": "^5.8.0"
+		"typescript": "^6.0.3"
 	}
 }

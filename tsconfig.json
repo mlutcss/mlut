@@ -2,6 +2,7 @@
 	"compilerOptions": {
 		"target": "es2022",
 		"module": "nodenext",
+		"types": ["node", "mocha"],
 		"rootDir": "./",
 		"moduleResolution": "node16",
 		"declaration": true,
