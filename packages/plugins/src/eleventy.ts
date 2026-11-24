@@ -3,13 +3,15 @@ import fs from 'fs-extra';
 import nodePath from 'node:path';
 import type { EleventyConfig, ReturnConfig } from '11ty.ts';
 
-export interface Options {
+interface Options {
 	readonly output: string,
 	readonly input?: string,
 	readonly content?: string[],
 }
 
-export default async function(config: EleventyConfig, options: Options) {
+export type EleventyOptions = Options;
+
+export async function eleventy(config: EleventyConfig, options: Options) {
 	const cwd = process.cwd();
 	const finalOptions: Options = { output: '' };
 	const inputPath = options.input;

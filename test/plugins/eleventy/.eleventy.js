@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import ejsPlugin from '@11ty/eleventy-plugin-ejs';
-import mlutPlugin from '@mlut/eleventy-plugin';
+import { eleventy } from '@mlut/plugins';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -11,7 +11,7 @@ export default function (config) {
 	});
 
   config.addPassthroughCopy(join(__dirname, 'src/assets'))
-	config.addPlugin(mlutPlugin, {
+	config.addPlugin(eleventy, {
 		input: join(__dirname, 'src/assets/style.scss'),
 		output: join(__dirname, 'dist/assets/style.css'),
 		content: [
