@@ -11,6 +11,11 @@ interface Options {
 
 export type EleventyOptions = Options;
 
+interface EleventyEventData {
+	directories: NonNullable<ReturnConfig['dir']>,
+	runMode: 'build' | 'serve' | 'watch',
+}
+
 export async function eleventy(config: EleventyConfig, options: Options) {
 	const cwd = process.cwd();
 	const finalOptions: Options = { output: '' };
@@ -54,8 +59,8 @@ export async function eleventy(config: EleventyConfig, options: Options) {
 	await jitEngine.init([inputPath, inputContent]);
 	outputPath = nodePath.resolve(cwd, finalOptions.output);
 
-	config.on('eleventy.before', async (eventData) => {
-		const dirs = eventData.directories as NonNullable<ReturnConfig['dir']>;
+	config.on('eleventy.before', async (eventData: EleventyEventData) => {
+		const dirs = eventData.directories;
 
 		for (const field of ['includes', 'layouts'] as Array<keyof typeof dirs>) {
 			if (!dirs[field]) {
@@ -69,18 +74,19 @@ export async function eleventy(config: EleventyConfig, options: Options) {
 						return fs.readFile(path)
 							.then((data) => jitEngine.putContent(path, data.toString()))
 							.catch((e) => logger.error('Failed to read a content of template.', e));
-					})).then(() => true, () => false)
-				})
+					})).then(() => true, () => false);
+				});
 
 			templatePartsProcesses.push(templatesProcessing);
 		}
 	});
 
 	config.addLinter('jit-scan', function(_content, path) {
+		//eslint-disable-next-line
 		jitEngine.putContent(path, this.page.rawInput);
 	});
 
-	config.on('eleventy.after', async (eventData) => {
+	config.on('eleventy.after', async (eventData: EleventyEventData) => {
 		if ((eventData.runMode === 'watch' || eventData.runMode === 'serve') && inputPath) {
 			const { mtimeMs } = (await fs.stat(inputPath));
 

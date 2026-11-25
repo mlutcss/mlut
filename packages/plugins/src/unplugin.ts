@@ -195,6 +195,7 @@ export const unplugin = createUnplugin<Options>((options, meta) => {
 			return html;
 		},
 
+		//eslint-disable-next-line
 		async watchChange(id, change) {
 			if (inputPath === id) {
 				await fs.promises.readFile(id)

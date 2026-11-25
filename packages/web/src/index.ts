@@ -39,7 +39,7 @@ await jitEngine.init(
 const mainObserver = new MutationObserver((mutations) => {
 	const isRelevant = mutations.some(
 		(item) => (item.type === 'attributes' && item.attributeName !== 'style') ||
-			(item.type === 'childList' && item.target.nodeName !== "STYLE")
+			(item.type === 'childList' && item.target.nodeName !== 'STYLE')
 	);
 
 	if (!isRelevant) {
