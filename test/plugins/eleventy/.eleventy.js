@@ -13,7 +13,6 @@ export default function (config) {
   config.addPassthroughCopy(join(__dirname, 'src/assets'))
 	config.addPlugin(eleventy, {
 		input: join(__dirname, 'src/assets/style.scss'),
-		output: join(__dirname, 'dist/assets/style.css'),
 		content: [
 			join(__dirname, 'src/assets/script.*'),
 			join(__dirname, 'src/_data/features.json'),

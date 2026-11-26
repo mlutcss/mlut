@@ -6,6 +6,11 @@
       ),
     ),
   ),
+	$jit: (
+		'output': 'test/plugins/eleventy/dist/assets/style.css',
+		'minify': true,
+		'autoprefixer': true
+	),
 );
 
 .block {

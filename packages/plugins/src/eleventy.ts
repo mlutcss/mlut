@@ -3,7 +3,9 @@ import fs from 'fs-extra';
 import nodePath from 'node:path';
 import type { EleventyConfig, ReturnConfig } from '11ty.ts';
 
-interface Options {
+import { transformCss, TransformCssOptions } from './transformCss.js';
+
+interface Options extends TransformCssOptions {
 	readonly output: string,
 	readonly input?: string,
 	readonly content?: string[],
@@ -122,7 +124,7 @@ export async function eleventy(config: EleventyConfig, options: Options) {
 
 			await fs.outputFile(
 				outputPath,
-				css,
+				await transformCss(css, finalOptions),
 			).catch((e) => logger.error('Failed to write the output file.', e));
 		}
 	});
