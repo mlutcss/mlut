@@ -5,8 +5,7 @@ test/css/mlut.min.css
 test/css/mlut-demo-theme.css
 test/css/mlut-demo-theme.min.css
 
-test/plugins/*/dist
-test/eleventy/**/dist
+test/plugins/**/dist
 
 docs/styleguide
 docs/content/generate.css

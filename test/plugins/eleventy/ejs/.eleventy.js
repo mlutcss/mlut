@@ -10,7 +10,7 @@ export default function (config) {
 		localsName: 'it',
 	});
 
-  config.addPassthroughCopy(join(__dirname, 'src/assets'))
+	config.addPassthroughCopy(join(__dirname, 'src/assets'));
 	config.addPlugin(eleventy, {
 		input: join(__dirname, 'src/assets/style.scss'),
 		content: [

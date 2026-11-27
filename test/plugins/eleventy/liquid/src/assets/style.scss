@@ -1,0 +1,18 @@
+@use '@mlut/core/tools' with (
+	$utils-data: (
+		'utils': (
+      'registry': (
+        'Mm': margin-magick,
+      ),
+    ),
+  ),
+	$jit: (
+		'output': 'test/plugins/eleventy/liquid/dist/assets/style.css',
+		'autoprefixer': true
+	),
+);
+
+.block {
+	background-color: #60c;
+	appearance:none;
+}

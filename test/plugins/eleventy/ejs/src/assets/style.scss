@@ -7,8 +7,7 @@
     ),
   ),
 	$jit: (
-		'output': 'test/plugins/eleventy/dist/assets/style.css',
-		'minify': true,
+		'output': 'test/plugins/eleventy/ejs/dist/assets/style.css',
 		'autoprefixer': true
 	),
 );
