@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import ejsPlugin from '@11ty/eleventy-plugin-ejs';
 import { eleventy } from '@mlut/plugins';
 
-const __dirname = new URL('.', import.meta.url).pathname;
+const __dirname = import.meta.dirname;
 
 export default function (config) {
 	config.addPlugin(ejsPlugin, {
@@ -10,12 +10,13 @@ export default function (config) {
 		localsName: 'it',
 	});
 
-	config.addPassthroughCopy(join(__dirname, 'src/assets'));
+	config.addPassthroughCopy(join(__dirname, 'src', 'assets'));
 	config.addPlugin(eleventy, {
-		input: join(__dirname, 'src/assets/style.scss'),
+		input: join(__dirname, 'src', 'assets', 'style.scss'),
+		output: join(__dirname, 'dist', 'assets', 'style.css'),
 		content: [
-			join(__dirname, 'src/assets/script.*'),
-			join(__dirname, 'src/_data/features.json'),
+			join(__dirname, 'src', 'assets', 'script.*'),
+			join(__dirname, 'src', '_data', 'features.json'),
 		],
 	});
 
