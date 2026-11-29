@@ -61,6 +61,10 @@ export async function eleventy(config: EleventyConfig, options: Options) {
 	await jitEngine.init([inputPath, inputContent]);
 	outputPath = nodePath.resolve(cwd, finalOptions.output);
 
+	if (Array.isArray(finalOptions.content)) {
+		targetContent.push(...finalOptions.content);
+	}
+
 	config.on('eleventy.before', async (eventData: EleventyEventData) => {
 		const dirs = eventData.directories;
 
@@ -69,7 +73,7 @@ export async function eleventy(config: EleventyConfig, options: Options) {
 				continue;
 			}
 
-			const globPattern = nodePath.join(dirs[field], '**', '*');
+			const globPattern = nodePath.join(dirs[field], '**', '*.*');
 			const templatesProcessing =
 				Array.fromAsync(fs.promises.glob(globPattern)).then((templatePaths) => {
 					return Promise.all(templatePaths.map(async (path) => {
@@ -101,10 +105,10 @@ export async function eleventy(config: EleventyConfig, options: Options) {
 			}
 		}
 
-		if (targetContent.length > 0) {
+		if (targetContent.length) {
 			const targetFiles = await Array.fromAsync(fs.promises.glob(targetContent)) ;
 
-			if (targetFiles.length > 0) {
+			if (targetFiles.length) {
 				await Promise.all(targetFiles.map((path) => {
 					return fs.readFile(path)
 						.then((data) => jitEngine.putContent(path, data.toString()))

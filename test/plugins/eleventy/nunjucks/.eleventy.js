@@ -9,7 +9,6 @@ export default function (config) {
 		input: join(__dirname, 'src/assets/style.scss'),
 		content: [
 			join(__dirname, 'src/assets/script.*'),
-			join(__dirname, 'src/_data/features.json'),
 		],
 	});
 
