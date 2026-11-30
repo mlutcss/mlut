@@ -1,0 +1,20 @@
+@use '@mlut/core/tools' with (
+	$utils-data: (
+		'utils': (
+      'registry': (
+        'Mm': margin-magick,
+      ),
+    ),
+  ),
+	$jit: (
+		'output': 'test/plugins/eleventy/nunjucks/dist/assets/style.css',
+		'content': ['test/plugins/eleventy/nunjucks/src/_data/*.json'],
+		'minify': true,
+		'autoprefixer': true
+	),
+);
+
+.block {
+	background-color: #60c;
+	appearance:none;
+}

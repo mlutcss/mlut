@@ -174,7 +174,7 @@ Addons may contains any tools, settings and styles. Addons now at the **preview*
 | ---  | --- |
 | [mlut](https://github.com/mlutcss/mlut/blob/master/packages/mlut) | The main package for working with CLI |
 | [@mlut/core](https://github.com/mlutcss/mlut/blob/master/packages/core) | The mlut core that contains Sass tools, CSS library and JIT engine |
-| [@mlut/plugins](https://github.com/mlutcss/mlut/blob/master/packages/plugins) | The mlut plugins for Rollup, Vite and Webpack |
+| [@mlut/plugins](https://github.com/mlutcss/mlut/blob/master/packages/plugins) | The mlut plugins for Rollup, Vite, Webpack and Eleventy |
 | [@mlut/web](https://github.com/mlutcss/mlut/blob/master/packages/web) | The package that can be used on a web page |
 
 </div>

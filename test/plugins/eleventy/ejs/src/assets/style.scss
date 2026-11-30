@@ -1,0 +1,17 @@
+@use '@mlut/core/tools' with (
+	$utils-data: (
+		'utils': (
+      'registry': (
+        'Mm': margin-magick,
+      ),
+    ),
+  ),
+	$jit: (
+		'autoprefixer': true
+	),
+);
+
+.block {
+	background-color: #60c;
+	appearance:none;
+}

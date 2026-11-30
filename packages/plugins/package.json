@@ -1,7 +1,7 @@
 {
 	"name": "@mlut/plugins",
-	"version": "1.0.4",
-	"description": "mlut plugins for Rollup, Vite and Webpack",
+	"version": "1.1.0",
+	"description": "mlut plugins for Rollup, Vite, Webpack and Eleventy",
 	"author": "mr150",
 	"type": "module",
 	"license": "MIT",
@@ -12,6 +12,8 @@
 		"atomic css",
 		"functional css",
 		"utility-first",
+		"eleventy",
+		"eleventy-plugin",
 		"plugin",
 		"unplugin",
 		"rollup",
@@ -40,15 +42,16 @@
 	"devDependencies": {
 		"@types/clean-css": "^4.2.11",
 		"@types/fs-extra": "^11.0.4",
-		"@types/node": "^20.10.5",
+		"@types/node": "^22.13.14",
+		"11ty.ts": "^0.0.7",
 		"autoprefixer": "^10.4.19",
 		"browserslist": "^4.23.1",
 		"clean-css": "^5.3.3",
 		"csso": "^5.0.5",
 		"esbuild": "^0.25.0",
 		"lightningcss": "^1.25.1",
-		"postcss": "^8.5.10",
-		"typescript": "^5.8.0"
+		"postcss": "^8.5.23",
+		"typescript": "^6.0.3"
 	},
 	"dependencies": {
 		"@mlut/core": "^2.5.0",

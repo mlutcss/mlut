@@ -1,0 +1,20 @@
+---
+layout: base.njk
+---
+
+<div class="P1r M1r">
+	<h1 class="Fns3r P2u Bd1u;s C-red">mlut plugin for Eleventy!</h1>
+	<p class="Fnst-i Mm6">Eleventy plugin is very useful for us. Infa sotka</p>
+</div>
+<section class="P1r M1r">
+	<h2>Features</h2>
+	<ul>
+		{% for item in features %}
+			<li class="{{ item.color }}">
+				<h3>{{ item.title }}</h3>
+				<p>{{ item.text }}</p>
+			</li>
+		{% endfor %}
+	</ul>
+</section>
+<script src="/assets/script.js"></script>

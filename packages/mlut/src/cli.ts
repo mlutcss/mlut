@@ -69,6 +69,7 @@ if (cfgMatchResult != null) {
 			const argKey = '--' + key as ArgsNames;
 
 			if (!(argKey in args)) {
+				//eslint-disable-next-line
 				(args[argKey] as typeof value) = value;
 			}
 		}

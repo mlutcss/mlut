@@ -133,7 +133,7 @@ Styleguide: start.web
 /*
 Integrations
 
-mlut has a plugins for Rollup, Vite and Webpack that based on [unplugin](https://unplugin.unjs.io/)
+mlut has a plugins for Rollup, Vite, Webpack and Eleventy. Plugins for bundlers based on [unplugin](https://unplugin.unjs.io/).
 
 Weight: 1
 
@@ -165,6 +165,7 @@ The plugin options are similar to the mlut CLI options
 interface Options {
   output: string,
   input?: string,
+  content?: string[],
   minify?: boolean,
   autoprefixer?: boolean,
   noMergeMq?: boolean,
@@ -184,6 +185,7 @@ You can add the options in your input Sass file too. Options must be a **valid J
 
 output - output CSS file
 input - input Sass file when you import mlut, configure it and write other CSS
+content - additional content that you want to scan with the JIT engine (glob supported). Currently, this only works with the Eleventy plugin
 minify - generate minified CSS. For this option to work, you need 1 of the following minifiers: [csso](https://github.com/css/csso), [lightningcss](https://github.com/parcel-bundler/lightningcss), [clean-css](https://github.com/clean-css/clean-css), [cssnano](https://github.com/cssnano/cssnano) or [esbuild](https://github.com/evanw/esbuild). You may already have it installed. When using `lightningcss`, you will also need to install [browserslist](https://github.com/browserslist/browserslist)
 autoprefixer - whether to add vendor prefixes to CSS properties. You need the [autoprefixer](https://github.com/postcss/autoprefixer) package or [lightningcss](https://github.com/parcel-bundler/lightningcss) for this option to work
 noMergeMq - prevent merging of CSS media queries during minification. Relevant only when using the csso minifier
@@ -244,10 +246,10 @@ Add the mlut classes to your components:
 ```js
 // index.js
 const component = `
-	<div class="wrapper Mm7">
-		<h1 class="Fns5r C-purple">Rollup plugin test!</h1>
-		<p>Lorem about mlut</p>
-	</div>
+  <div class="wrapper P1r">
+    <h1 class="Fns5r C-purple">Rollup plugin test!</h1>
+    <p>Lorem about mlut</p>
+  </div>
 `;
 ```
 
@@ -327,14 +329,60 @@ Add the mlut classes to your components:
 ```js
 // index.js
 const component = `
-	<div class="wrapper xl_Mm8">
-		<h1 class="Fns5r xl_C-red">Webpack plugin test</h1>
-		<p>Lorem about mlut and Webpack</p>
-	</div>
+  <div class="wrapper xl_P1r">
+    <h1 class="Fns5r xl_C-red">Webpack plugin test</h1>
+    <p>Lorem about mlut and Webpack</p>
+  </div>
 `;
 ```
 
 Styleguide: start.integrations.usage.webpack
+*/
+
+/*
+Eleventy
+
+Update the config:
+```js
+// .eleventy.js
+import { eleventy } from '@mlut/plugins';
+
+export default function (config) {
+  config.addPlugin(eleventy, {
+    output: 'dist/assets/style.css',
+    // other options...
+  });
+
+  return {
+    dir: {
+      input: 'src',
+      output: 'dist',
+      // eleventy config...
+    },
+  };
+};
+```
+By default, all pages and templates in `includes` and `layouts` will be scanned by mlut. If you want to add scripts, data, or anything else, you can use the `content` option of plugin.
+
+Add the compiled CSS to your layout or page:
+```html
+<link href="assets/style.css" rel="stylesheet">
+```
+
+Start your build process:
+```
+npx @11ty/eleventy --serve
+```
+
+Add the mlut classes to your templates:
+```html
+<div class="P1r M1r">
+  <h1 class="Fns3r P2u Bd1u;s C-red">mlut plugin for Eleventy!</h1>
+  <p class="Fnst-i">Eleventy plugin is very useful for us</p>
+</div>
+```
+
+Styleguide: start.integrations.usage.eleventy
 */
 
 /*
