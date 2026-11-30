@@ -1,6 +1,6 @@
 {
 	"name": "@mlut/plugins",
-	"version": "1.0.4",
+	"version": "1.1.0",
 	"description": "mlut plugins for Rollup, Vite, Webpack and Eleventy",
 	"author": "mr150",
 	"type": "module",
