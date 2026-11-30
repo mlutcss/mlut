@@ -2,7 +2,7 @@
 
 <img alt="Logo" src="https://github.com/mlutcss/mlut/raw/master/docs/img/logo-full.png" width="350"/>
 
-The [mlut](https://github.com/mlutcss/mlut) plugins for Rollup, Vite and Webpack. Based on [unplugin](https://unplugin.unjs.io/).
+The [mlut](https://github.com/mlutcss/mlut) plugins for Rollup, Vite, Webpack and Eleventy. Plugins for bundlers based on [unplugin](https://unplugin.unjs.io/).
 
 ## Installation ##
 
@@ -72,6 +72,27 @@ export default {
 };
 ```
 
+### Eleventy ###
+
+```js
+// .eleventy.js
+import { eleventy } from '@mlut/plugins';
+
+export default function (config) {
+  config.addPlugin(eleventy, {
+    output: 'dist/assets/style.css',
+  });
+
+  return {
+    dir: {
+      input: 'src',
+      output: 'dist',
+      // eleventy config...
+    },
+  };
+};
+```
+
 ## Options ##
 
 The plugin options are similar to the mlut CLI options
@@ -80,6 +101,7 @@ The plugin options are similar to the mlut CLI options
 interface Options {
   output: string,
   input?: string,
+  content?: string[],
   minify?: boolean,
   autoprefixer?: boolean,
   noMergeMq?: boolean,
@@ -88,6 +110,7 @@ interface Options {
 
 - `output` - output CSS file
 - `input` - input Sass file when you import mlut, configure it and write other CSS
+- `content` - additional content that you want to scan with the JIT engine (glob supported). Currently, this only works with the Eleventy plugin
 - `minify` - generate minified CSS. For this option to work, you need 1 of the following minifiers: [csso](https://github.com/css/csso), [lightningcss](https://github.com/parcel-bundler/lightningcss), [clean-css](https://github.com/clean-css/clean-css), [cssnano](https://github.com/cssnano/cssnano) or [esbuild](https://github.com/evanw/esbuild). You may already have it installed. When using `lightningcss`, you will also need to install [browserslist](https://github.com/browserslist/browserslist)
 - `autoprefixer` - whether to add vendor prefixes to CSS properties. You need the [autoprefixer](https://github.com/postcss/autoprefixer) package or [lightningcss](https://github.com/parcel-bundler/lightningcss) for this option to work
 - `noMergeMq` - prevent merging of CSS media queries during minification. Relevant only when using the csso minifier
