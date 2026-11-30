@@ -60,6 +60,9 @@ export async function eleventy(config: EleventyConfig, options: Options) {
 
 	await jitEngine.init([inputPath, inputContent]);
 	outputPath = nodePath.resolve(cwd, finalOptions.output);
+	config.setServerOptions({
+		watch: [outputPath],
+	});
 
 	if (Array.isArray(finalOptions.content)) {
 		targetContent.push(...finalOptions.content);
