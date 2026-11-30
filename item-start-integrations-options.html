@@ -100,6 +100,7 @@
 <pre class="hljs"><code class="language-ts"><span class="hljs-keyword">interface</span> Options {
   output: <span class="hljs-built_in">string</span>,
   input?: <span class="hljs-built_in">string</span>,
+  content?: <span class="hljs-built_in">string</span>[],
   minify?: <span class="hljs-built_in">boolean</span>,
   autoprefixer?: <span class="hljs-built_in">boolean</span>,
   noMergeMq?: <span class="hljs-built_in">boolean</span>,
@@ -130,6 +131,12 @@
               <div class="kss-parameters__name"><code>input</code></div>
               <div class="kss-parameters__description">
                 input Sass file when you import mlut, configure it and write other CSS
+              </div>
+            </li>
+            <li class="kss-parameters__item">
+              <div class="kss-parameters__name"><code>content</code></div>
+              <div class="kss-parameters__description">
+                additional content that you want to scan with the JIT engine (glob supported). Currently, this only works with the Eleventy plugin
               </div>
             </li>
             <li class="kss-parameters__item">

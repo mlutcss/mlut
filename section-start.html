@@ -312,7 +312,7 @@ Options:
 
 
           <div class="kss-description">
-            <p>mlut has a plugins for Rollup, Vite and Webpack that based on <a href="https://unplugin.unjs.io/">unplugin</a></p>
+            <p>mlut has a plugins for Rollup, Vite, Webpack and Eleventy. Plugins for bundlers based on <a href="https://unplugin.unjs.io/">unplugin</a>.</p>
 
           </div>
 
@@ -379,6 +379,7 @@ Options:
 <pre class="hljs"><code class="language-ts"><span class="hljs-keyword">interface</span> Options {
   output: <span class="hljs-built_in">string</span>,
   input?: <span class="hljs-built_in">string</span>,
+  content?: <span class="hljs-built_in">string</span>[],
   minify?: <span class="hljs-built_in">boolean</span>,
   autoprefixer?: <span class="hljs-built_in">boolean</span>,
   noMergeMq?: <span class="hljs-built_in">boolean</span>,
@@ -409,6 +410,12 @@ Options:
               <div class="kss-parameters__name"><code>input</code></div>
               <div class="kss-parameters__description">
                 input Sass file when you import mlut, configure it and write other CSS
+              </div>
+            </li>
+            <li class="kss-parameters__item">
+              <div class="kss-parameters__name"><code>content</code></div>
+              <div class="kss-parameters__description">
+                additional content that you want to scan with the JIT engine (glob supported). Currently, this only works with the Eleventy plugin
               </div>
             </li>
             <li class="kss-parameters__item">
@@ -470,7 +477,68 @@ Options:
 
 
         <div class="kss-source kss-style">
-          Source: <code>content/main.css</code>, line 196
+          Source: <code>content/main.css</code>, line 198
+        </div>
+
+    </section>
+    <section id="kssref-start-integrations-usage-eleventy" class="kss-section kss-section--depth-4 ">
+
+      <div class="kss-style">
+        <h4 class="kss-title kss-title--level-4">
+          <a class="kss-title__permalink" href="#kssref-start-integrations-usage-eleventy">
+            <span class="kss-title__ref">
+              1.3.3.1
+              <span class="kss-title__permalink-hash">
+                  #start.integrations.usage.eleventy
+              </span>
+            </span>
+            Eleventy
+          </a>
+        </h4>
+
+
+          <div class="kss-description">
+            <p>Update the config:</p>
+<pre class="hljs"><code class="language-js"><span class="hljs-comment">// .eleventy.js</span>
+<span class="hljs-keyword">import</span> { eleventy } <span class="hljs-keyword">from</span> <span class="hljs-string">'@mlut/plugins'</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">config</span>) </span>{
+  config.addPlugin(eleventy, {
+    <span class="hljs-attr">output</span>: <span class="hljs-string">'dist/assets/style.css'</span>,
+    <span class="hljs-comment">// other options...</span>
+  });
+
+  <span class="hljs-keyword">return</span> {
+    <span class="hljs-attr">dir</span>: {
+      <span class="hljs-attr">input</span>: <span class="hljs-string">'src'</span>,
+      <span class="hljs-attr">output</span>: <span class="hljs-string">'dist'</span>,
+      <span class="hljs-comment">// eleventy config...</span>
+    },
+  };
+};
+</code></pre>
+<p>By default, all pages and templates in <code>includes</code> and <code>layouts</code> will be scanned by mlut. If you want to add scripts, data, or anything else, you can use the <code>content</code> option of plugin.</p>
+<p>Add the compiled CSS to your layout or page:</p>
+<pre class="hljs"><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"assets/style.css"</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">"stylesheet"</span>&gt;</span>
+</code></pre>
+<p>Start your build process:</p>
+<pre class="hljs"><code class="language-">npx @11ty/eleventy --serve
+</code></pre>
+<p>Add the mlut classes to your templates:</p>
+<pre class="hljs"><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"P1r M1r"</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"Fns3r P2u Bd1u;s C-red"</span>&gt;</span>mlut plugin for Eleventy!<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"Fnst-i"</span>&gt;</span>Eleventy plugin is very useful for us<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre>
+
+          </div>
+
+
+      </div>
+
+
+        <div class="kss-source kss-style">
+          Source: <code>content/main.css</code>, line 342
         </div>
 
     </section>
@@ -480,7 +548,7 @@ Options:
         <h4 class="kss-title kss-title--level-4">
           <a class="kss-title__permalink" href="#kssref-start-integrations-usage-rollup">
             <span class="kss-title__ref">
-              1.3.3.1
+              1.3.3.2
               <span class="kss-title__permalink-hash">
                   #start.integrations.usage.rollup
               </span>
@@ -514,10 +582,10 @@ Options:
 <p>Add the mlut classes to your components:</p>
 <pre class="hljs"><code class="language-js"><span class="hljs-comment">// index.js</span>
 <span class="hljs-keyword">const</span> component = <span class="hljs-string">`
-	&lt;div class="wrapper Mm7"&gt;
-		&lt;h1 class="Fns5r C-purple"&gt;Rollup plugin test!&lt;/h1&gt;
-		&lt;p&gt;Lorem about mlut&lt;/p&gt;
-	&lt;/div&gt;
+  &lt;div class="wrapper P1r"&gt;
+    &lt;h1 class="Fns5r C-purple"&gt;Rollup plugin test!&lt;/h1&gt;
+    &lt;p&gt;Lorem about mlut&lt;/p&gt;
+  &lt;/div&gt;
 `</span>;
 </code></pre>
 
@@ -528,7 +596,7 @@ Options:
 
 
         <div class="kss-source kss-style">
-          Source: <code>content/main.css</code>, line 214
+          Source: <code>content/main.css</code>, line 216
         </div>
 
     </section>
@@ -538,7 +606,7 @@ Options:
         <h4 class="kss-title kss-title--level-4">
           <a class="kss-title__permalink" href="#kssref-start-integrations-usage-vite">
             <span class="kss-title__ref">
-              1.3.3.2
+              1.3.3.3
               <span class="kss-title__permalink-hash">
                   #start.integrations.usage.vite
               </span>
@@ -583,7 +651,7 @@ Options:
 
 
         <div class="kss-source kss-style">
-          Source: <code>content/main.css</code>, line 257
+          Source: <code>content/main.css</code>, line 259
         </div>
 
     </section>
@@ -593,7 +661,7 @@ Options:
         <h4 class="kss-title kss-title--level-4">
           <a class="kss-title__permalink" href="#kssref-start-integrations-usage-webpack">
             <span class="kss-title__ref">
-              1.3.3.3
+              1.3.3.4
               <span class="kss-title__permalink-hash">
                   #start.integrations.usage.webpack
               </span>
@@ -627,10 +695,10 @@ Options:
 <p>Add the mlut classes to your components:</p>
 <pre class="hljs"><code class="language-js"><span class="hljs-comment">// index.js</span>
 <span class="hljs-keyword">const</span> component = <span class="hljs-string">`
-	&lt;div class="wrapper xl_Mm8"&gt;
-		&lt;h1 class="Fns5r xl_C-red"&gt;Webpack plugin test&lt;/h1&gt;
-		&lt;p&gt;Lorem about mlut and Webpack&lt;/p&gt;
-	&lt;/div&gt;
+  &lt;div class="wrapper xl_P1r"&gt;
+    &lt;h1 class="Fns5r xl_C-red"&gt;Webpack plugin test&lt;/h1&gt;
+    &lt;p&gt;Lorem about mlut and Webpack&lt;/p&gt;
+  &lt;/div&gt;
 `</span>;
 </code></pre>
 
@@ -641,7 +709,7 @@ Options:
 
 
         <div class="kss-source kss-style">
-          Source: <code>content/main.css</code>, line 297
+          Source: <code>content/main.css</code>, line 299
         </div>
 
     </section>
