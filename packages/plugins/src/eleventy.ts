@@ -37,6 +37,7 @@ export async function eleventy(config: EleventyConfig, options: Options) {
 		inputContentChangeTime = (await fs.stat(inputPath)).mtimeMs;
 	}
 
+	// TODO: remove duplicate code for reading JIT config from the input file
 	const cfgMatchResult = inputContent.match(/\$jit:\s*\(([^)]+)/);
 
 	if (cfgMatchResult != null) {
@@ -76,6 +77,7 @@ export async function eleventy(config: EleventyConfig, options: Options) {
 				continue;
 			}
 
+			// TODO: make file identification more reliable among paths found via glob
 			const globPattern = nodePath.join(dirs[field], '**', '*.*');
 			const templatesProcessing =
 				Array.fromAsync(fs.promises.glob(globPattern)).then((templatePaths) => {
